@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виртуальная лаборатория • Свойства азота • 9 класс</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .title-font { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 600; }
+        .section-header { font-size: 1.35rem; font-weight: 700; color: #166534; position: relative; display: inline-block; }
+        .section-header:after { content: ''; position: absolute; bottom: -6px; left: 0; width: 45%; height: 3px; background: linear-gradient(to right, #166534, #4ade80); border-radius: 3px; }
+        .wheat-row { font-size: 2.75rem; line-height: 1; transition: all 0.4s ease; }
+        .simulator-shadow { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1), inset 0 1px 0 rgba(255,255,255,0.6); }
+    </style>
+</head>
+<body class="bg-[#f8f1e3] text-[#3f2a1e]">
+    <div class="max-w-screen-xl mx-auto px-6 pt-8 pb-16">
+        
+        <!-- Свойства азота -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <span class="section-header">Свойства азота, которые важно понимать</span>
+                <div class="text-xs px-3 py-1 bg-white border border-[#d4c3a3] rounded-3xl text-emerald-700 font-medium flex items-center gap-x-1.5">
+                    <i class="fa-solid fa-info-circle"></i>
+                    <span>Нажмите на карточки</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div onclick="showPropertyModal(0)" class="cursor-pointer bg-white border border-[#d4c3a3] hover:border-emerald-300 rounded-3xl p-5 transition-all">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-8 h-8 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-wind"></i></div>
+                        <div class="font-semibold">Физические свойства</div>
+                    </div>
+                    <div class="text-sm text-[#4b3a2a]">
+                        Бесцветный, без запаха и вкуса газ. Составляет <span class="font-bold">78 %</span> атмосферы. Плохо растворяется в воде. Кипит при −196 °C.
+                    </div>
+                </div>
+                
+                <div onclick="showPropertyModal(1)" class="cursor-pointer bg-white border border-[#d4c3a3] hover:border-emerald-300 rounded-3xl p-5 transition-all">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-8 h-8 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-link"></i></div>
+                        <div class="font-semibold">Химическая инертность</div>
+                    </div>
+                    <div class="text-sm text-[#4b3a2a]">
+                        Молекула N₂ имеет очень прочную <span class="font-bold">тройную связь</span> (941 кДж/моль). При обычных условиях почти не реагирует.
+                    </div>
+                </div>
+                
+                <div onclick="showPropertyModal(2)" class="cursor-pointer bg-white border border-[#d4c3a3] hover:border-emerald-300 rounded-3xl p-5 transition-all">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-8 h-8 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <div class="font-semibold">Фиксация азота</div>
+                    </div>
+                    <div class="text-sm text-[#4b3a2a]">
+                        Чтобы разорвать тройную связь, нужна большая энергия. В природе это делают клубеньковые бактерии на корнях бобовых. В промышленности — процесс Габера–Боша.
+                    </div>
+                </div>
+                
+                <div onclick="showPropertyModal(3)" class="cursor-pointer bg-white border border-[#d4c3a3] hover:border-emerald-300 rounded-3xl p-5 transition-all">
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="w-8 h-8 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center"><i class="fa-solid fa-sync-alt"></i></div>
+                        <div class="font-semibold">Круговорот и окислительно-восстановительные свойства</div>
+                    </div>
+                    <div class="text-sm text-[#4b3a2a]">
+                        Азот меняет степень окисления от −3 до +5. Бактерии осуществляют нитрификацию и денитрификацию.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Симулятор -->
+        <div class="mb-3 flex items-center justify-between">
+            <span class="section-header">Виртуальный симулятор управления азотом</span>
+            <button onclick="setRecommendedParams()" class="text-xs flex items-center gap-x-2 px-4 h-9 bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium rounded-3xl transition-colors">
+                <i class="fa-solid fa-magic"></i>
+                <span>Рекомендуемые параметры</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            
+            <!-- Параметры -->
+            <div class="xl:col-span-5 bg-white border border-[#d4c3a3] rounded-3xl p-6 simulator-shadow">
+                <h4 class="font-bold text-lg mb-5 flex items-center gap-x-2 text-emerald-800">
+                    <i class="fa-solid fa-sliders-h"></i> 
+                    <span>Параметры сезона на поле пшеницы</span>
+                </h4>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-baseline mb-1.5">
+                            <label class="font-semibold text-sm">Доза азотных удобрений</label>
+                            <span id="fert-value" class="font-mono text-3xl font-bold text-emerald-700 tabular-nums">60</span>
+                            <span class="text-xs text-emerald-600 font-medium">кг N/га</span>
+                        </div>
+                        <input type="range" id="fertilizer" min="0" max="150" step="5" value="60" class="w-full accent-emerald-600 cursor-pointer" oninput="updateSliderValues()">
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-baseline mb-1.5">
+                            <label class="font-semibold text-sm">Доля бобовых в севообороте</label>
+                            <span id="legume-value" class="font-mono text-3xl font-bold text-emerald-700 tabular-nums">15</span>
+                            <span class="text-xs text-emerald-600 font-medium">%</span>
+                        </div>
+                        <input type="range" id="legume" min="0" max="50" step="5" value="15" class="w-full accent-emerald-600 cursor-pointer" oninput="updateSliderValues()">
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-baseline mb-1.5">
+                            <label class="font-semibold text-sm">Средняя влажность почвы за сезон</label>
+                            <span id="moisture-value" class="font-mono text-3xl font-bold text-emerald-700 tabular-nums">55</span>
+                            <span class="text-xs text-emerald-600 font-medium">%</span>
+                        </div>
+                        <input type="range" id="moisture" min="30" max="85" step="5" value="55" class="w-full accent-emerald-600 cursor-pointer" oninput="updateSliderValues()">
+                    </div>
+                    
+                    <div>
+                        <label class="font-semibold text-sm block mb-2">Срок внесения удобрений</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center gap-x-3 border border-[#d4c3a3] has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 px-4 py-3 rounded-2xl cursor-pointer">
+                                <input type="radio" name="timing" value="spring" checked class="accent-emerald-600">
+                                <div><div class="font-semibold text-sm">Весеннее</div><div class="text-xs text-emerald-600">Оптимально</div></div>
+                            </label>
+                            <label class="flex items-center gap-x-3 border border-[#d4c3a3] has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 px-4 py-3 rounded-2xl cursor-pointer">
+                                <input type="radio" name="timing" value="autumn" class="accent-emerald-600">
+                                <div><div class="font-semibold text-sm">Осеннее</div><div class="text-xs text-amber-600">Больше потерь</div></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="runSimulation()" class="mt-7 w-full h-14 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-lg rounded-3xl flex items-center justify-center gap-x-3">
+                    <i class="fa-solid fa-play mr-1"></i>
+                    <span>ЗАПУСТИТЬ СИМУЛЯЦИЮ СЕЗОНА</span>
+                </button>
+            </div>
+            
+            <!-- Результаты -->
+            <div class="xl:col-span-7 bg-white border border-[#d4c3a3] rounded-3xl p-6 simulator-shadow flex flex-col">
+                <h4 class="font-bold text-lg mb-4 text-emerald-800 flex items-center gap-x-2">
+                    <i class="fa-solid fa-chart-line"></i> 
+                    <span>Результаты сезона</span>
+                </h4>
+                
+                <div id="no-results-placeholder" class="flex-1 flex flex-col items-center justify-center text-center py-6">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-seedling text-emerald-600 text-5xl"></i>
+                    </div>
+                    <p class="text-emerald-700 font-medium">Настройте параметры слева и запустите симуляцию</p>
+                </div>
+                
+                <div id="results-content" class="hidden flex-1">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+                        <div class="bg-gradient-to-br from-emerald-50 to-white border border-emerald-200 rounded-2xl p-4">
+                            <div class="text-emerald-600 text-xs font-bold">УРОЖАЙНОСТЬ</div>
+                            <div class="flex items-baseline gap-x-1 mt-1">
+                                <span id="yield-value" class="text-4xl font-extrabold text-emerald-700 tabular-nums">2.8</span>
+                                <span class="text-emerald-600 text-sm font-semibold">т/га</span>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-sky-50 to-white border border-sky-200 rounded-2xl p-4">
+                            <div class="text-sky-600 text-xs font-bold">ЭФФЕКТИВНОСТЬ N</div>
+                            <div class="flex items-baseline gap-x-1 mt-1">
+                                <span id="eff-value" class="text-4xl font-extrabold text-sky-700 tabular-nums">68</span>
+                                <span class="text-sky-600 text-sm font-semibold">%</span>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-orange-50 to-white border border-orange-200 rounded-2xl p-4">
+                            <div class="text-orange-600 text-xs font-bold">РИСК ЗАГРЯЗНЕНИЯ</div>
+                            <div class="flex items-baseline gap-x-1 mt-1">
+                                <span id="risk-value" class="text-4xl font-extrabold text-orange-600 tabular-nums">22</span>
+                                <span class="text-orange-600 text-sm font-semibold">%</span>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-teal-50 to-white border border-teal-200 rounded-2xl p-4">
+                            <div class="text-teal-600 text-xs font-bold">ЭКО-БАЛЛ</div>
+                            <div class="flex items-baseline gap-x-1 mt-1">
+                                <span id="eco-value" class="text-4xl font-extrabold text-teal-700 tabular-nums">81</span>
+                                <span class="text-teal-600 text-sm font-semibold">/100</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="observations-box" class="bg-[#f8f1e3] border border-[#d4c3a3] rounded-2xl px-5 py-4 text-sm"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex justify-end mt-4 mb-8">
+            <button onclick="addToJournal()" class="flex items-center gap-x-2.5 px-6 h-11 bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-700 font-semibold rounded-3xl text-sm">
+                <i class="fa-solid fa-book-medical"></i>
+                <span>Добавить результат в журнал экспериментов</span>
+            </button>
+        </div>
+
+        <!-- Журнал -->
+        <div>
+            <div class="flex items-center justify-between mb-3">
+                <span class="section-header text-xl">Журнал экспериментов</span>
+                <div class="flex gap-x-2">
+                    <button onclick="clearJournal()" class="text-xs px-4 h-8 flex items-center text-red-600 hover:bg-red-50 border border-red-200 rounded-3xl font-medium">Очистить</button>
+                    <button onclick="exportJournal()" class="text-xs px-4 h-8 flex items-center bg-white border border-[#d4c3a3] hover:bg-[#f1e7d2] rounded-3xl font-medium">Экспорт CSV</button>
+                </div>
+            </div>
+            
+            <div class="bg-white border border-[#d4c3a3] rounded-3xl overflow-hidden">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-[#d4c3a3] bg-[#f1e7d2]">
+                            <th class="px-3 py-2 text-left">#</th>
+                            <th class="px-2 py-2">Доза N</th>
+                            <th class="px-2 py-2">Бобовые %</th>
+                            <th class="px-2 py-2">Влажность</th>
+                            <th class="px-2 py-2">Срок</th>
+                            <th class="px-2 py-2">Урожай</th>
+                            <th class="px-2 py-2">Эфф. %</th>
+                            <th class="px-2 py-2">Риск %</th>
+                            <th class="px-3 py-2 text-left">Наблюдения</th>
+                            <th class="px-3 py-2 text-left">Комментарии</th>
+                        </tr>
+                    </thead>
+                    <tbody id="journal-body" class="divide-y divide-[#e8d9c0]"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка свойств -->
+    <div id="property-modal" onclick="if (event.target.id === 'property-modal') hidePropertyModal()" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[100]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-lg w-full mx-4 rounded-3xl p-6">
+            <div id="modal-icon" class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"></div>
+            <h3 id="modal-title" class="font-extrabold text-2xl"></h3>
+            <div id="modal-content" class="mt-3 text-[#4b3a2a] text-[15px]"></div>
+            <button onclick="hidePropertyModal()" class="mt-6 px-6 h-9 text-sm font-semibold bg-white border border-[#d4c3a3] rounded-3xl">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        let currentResults = null;
+        let journal = [];
+        
+        function updateSliderValues() {
+            document.getElementById('fert-value').textContent = document.getElementById('fertilizer').value;
+            document.getElementById('legume-value').textContent = document.getElementById('legume').value;
+            document.getElementById('moisture-value').textContent = document.getElementById('moisture').value;
+        }
+        
+        function setRecommendedParams() {
+            document.getElementById('fertilizer').value = 50;
+            document.getElementById('legume').value = 25;
+            document.getElementById('moisture').value = 55;
+            document.querySelector('input[name="timing"][value="spring"]').checked = true;
+            updateSliderValues();
+            setTimeout(() => runSimulation(), 150);
+        }
+        
+        function calculateResults(params) {
+            const fert = params.fertilizer;
+            const leg = params.legume;
+            const moist = params.moisture;
+            const timing = params.timing;
+            
+            let baseYield = 2.15;
+            let fertEffect = (fert / 22) * (1 - Math.pow((fert - 75) / 140, 2));
+            if (fertEffect < 0) fertEffect = 0;
+            let legumeEffect = leg * 0.031;
+            let moistPenalty = Math.abs(moist - 56) * 0.018;
+            let timingBonus = (timing === 'spring') ? 0.28 : -0.18;
+            
+            let yieldVal = Math.max(1.4, Math.min(4.1, baseYield + fertEffect + legumeEffect - moistPenalty + timingBonus));
+            
+            let eff = Math.max(38, Math.min(92, 52 + (leg * 0.85) + (timing === 'spring' ? 14 : -6) - (fert > 95 ? (fert - 95) * 0.32 : 0)));
+            let risk = Math.max(5, Math.min(72, 8 + (fert * 0.29) + ((moist - 50) * 0.55) + (timing === 'autumn' ? 14 : 0) - (leg * 0.45)));
+            let eco = Math.max(48, Math.min(94, Math.round(78 + (leg * 0.55) - (risk * 0.65) + (timing === 'spring' ? 6 : -4))));
+            
+            let observations = generateObservations(fert, leg, moist, timing, yieldVal, risk);
+            
+            return { yield: parseFloat(yieldVal.toFixed(1)), efficiency: Math.round(eff), risk: Math.round(risk), ecoScore: eco, observations, params };
+        }
+        
+        function generateObservations(fert, leg, moist, timing, yieldVal, risk) {
+            let parts = [];
+            if (yieldVal < 2.35) parts.push("🌱 Пшеница бледно-зелёная, признаки дефицита азота.");
+            else if (yieldVal > 3.55) parts.push("🌿 Отличный тёмно-зелёный цвет, высокий потенциал.");
+            else parts.push("🌾 Посевы в хорошем состоянии.");
+            
+            if (risk > 38) parts.push("💧 Высокий риск выщелачивания нитратов в Ишим.");
+            else if (risk < 18) parts.push("✅ Низкий риск загрязнения.");
+            
+            if (leg >= 25) parts.push("🦠 Высокая активность клубеньковых бактерий.");
+            return parts.join(" ");
+        }
+        
+        function runSimulation() {
+            const fertilizer = parseFloat(document.getElementById('fertilizer').value);
+            const legume = parseFloat(document.getElementById('legume').value);
+            const moisture = parseFloat(document.getElementById('moisture').value);
+            const timing = document.querySelector('input[name="timing"]:checked').value;
+            
+            const params = { fertilizer, legume, moisture, timing };
+            const results = calculateResults(params);
+            currentResults = results;
+            
+            document.getElementById('no-results-placeholder').classList.add('hidden');
+            document.getElementById('results-content').classList.remove('hidden');
+            
+            document.getElementById('yield-value').textContent = results.yield;
+            document.getElementById('eff-value').textContent = results.efficiency;
+            document.getElementById('risk-value').textContent = results.risk;
+            document.getElementById('eco-value').textContent = results.ecoScore;
+            
+            document.getElementById('observations-box').innerHTML = `<div class="flex gap-x-2"><div class="pt-0.5"><i class="fa-solid fa-microscope text-emerald-600"></i></div><div>${results.observations}</div></div>`;
+        }
+        
+        function addToJournal() {
+            if (!currentResults) { alert('Сначала запустите симуляцию!'); return; }
+            
+            const params = currentResults.params;
+            const timingLabel = params.timing === 'spring' ? 'Весна' : 'Осень';
+            
+            const entry = {
+                id: Date.now(),
+                fertilizer: params.fertilizer,
+                legume: params.legume,
+                moisture: params.moisture,
+                timing: timingLabel,
+                yield: currentResults.yield,
+                efficiency: currentResults.efficiency,
+                risk: currentResults.risk,
+                observations: currentResults.observations,
+                comments: ''
+            };
+            
+            journal.unshift(entry);
+            saveJournal();
+            renderJournal();
+        }
+        
+        function renderJournal() {
+            const tbody = document.getElementById('journal-body');
+            tbody.innerHTML = '';
+            
+            if (journal.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" class="px-6 py-6 text-center text-[#8a6f4d]">Журнал пуст. Проведите эксперименты.</td></tr>`;
+                return;
+            }
+            
+            journal.forEach((entry, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="px-3 py-2 text-xs text-[#8a6f4d]">${index + 1}</td>
+                    <td class="px-2 py-2 font-semibold">${entry.fertilizer}</td>
+                    <td class="px-2 py-2">${entry.legume}</td>
+                    <td class="px-2 py-2">${entry.moisture}</td>
+                    <td class="px-2 py-2"><span class="text-xs px-2 py-px rounded ${entry.timing === 'Весна' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${entry.timing}</span></td>
+                    <td class="px-2 py-2 font-bold">${entry.yield}</td>
+                    <td class="px-2 py-2">${entry.efficiency}</td>
+                    <td class="px-2 py-2 ${entry.risk > 35 ? 'text-orange-600 font-semibold' : ''}">${entry.risk}</td>
+                    <td class="px-3 py-2 text-xs">${entry.observations}</td>
+                    <td class="px-3 py-2"><textarea data-id="${entry.id}" class="w-full text-xs border border-transparent focus:border-emerald-300 rounded p-1" onblur="saveComment(this)">${entry.comments || ''}</textarea></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        
+        function saveComment(textarea) {
+            const id = parseInt(textarea.dataset.id);
+            const entry = journal.find(e => e.id === id);
+            if (entry) { entry.comments = textarea.value.trim(); saveJournal(); }
+        }
+        
+        function saveJournal() { localStorage.setItem('nitrogenJournalClean', JSON.stringify(journal)); }
+        
+        function loadJournal() {
+            const saved = localStorage.getItem('nitrogenJournalClean');
+            if (saved) { journal = JSON.parse(saved); renderJournal(); }
+        }
+        
+        function clearJournal() {
+            if (!confirm('Очистить журнал?')) return;
+            journal = [];
+            localStorage.removeItem('nitrogenJournalClean');
+            renderJournal();
+        }
+        
+        function exportJournal() {
+            if (journal.length === 0) { alert('Журнал пуст'); return; }
+            let csv = '№,Доза N (кг/га),Бобовые (%),Влажность (%),Срок,Урожай (т/га),Эффективность (%),Риск (%),Наблюдения,Комментарии\n';
+            journal.forEach((e, i) => {
+                csv += `${i+1},${e.fertilizer},${e.legume},${e.moisture},${e.timing},${e.yield},${e.efficiency},${e.risk},"${e.observations}","${e.comments || ''}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Журнал_азот_9_класс.csv`;
+            link.click();
+        }
+        
+        const properties = [
+            { icon: 'fa-wind', color: 'sky', title: 'Физические свойства азота', content: 'Азот — бесцветный газ без запаха и вкуса. Составляет 78% атмосферы. Плохо растворим в воде. Кипит при −196°C.' },
+            { icon: 'fa-link', color: 'violet', title: 'Химическая инертность N₂', content: 'Молекула N₂ имеет очень прочную тройную связь (941 кДж/моль). Это делает азот химически инертным при обычных условиях. Растения не могут напрямую использовать атмосферный азот.' },
+            { icon: 'fa-bolt-lightning', color: 'orange', title: 'Фиксация азота', content: 'Чтобы разорвать тройную связь, нужна большая энергия. В природе это делают клубеньковые бактерии (Rhizobium) на корнях бобовых культур.' },
+            { icon: 'fa-sync-alt', color: 'teal', title: 'Круговорот азота', content: 'Азот постоянно переходит из одной формы в другую через процессы аммонификации, нитрификации и денитрификации.' }
+        ];
+        
+        function showPropertyModal(index) {
+            const prop = properties[index];
+            const modal = document.getElementById('property-modal');
+            document.getElementById('modal-icon').innerHTML = `<i class="fa-solid ${prop.icon} text-4xl text-${prop.color}-600"></i>`;
+            document.getElementById('modal-icon').className = `w-12 h-12 rounded-2xl flex items-center justify-center mb-4 bg-${prop.color}-100`;
+            document.getElementById('modal-title').textContent = prop.title;
+            document.getElementById('modal-content').innerHTML = prop.content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hidePropertyModal() {
+            const modal = document.getElementById('property-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        function initialize() {
+            updateSliderValues();
+            loadJournal();
+            
+            // Жёсткая защита от старого кэша
+            console.log('%c[Clean Lab] Файл без заданий загружен', 'color:#166534');
+        }
+        
+        window.onload = initialize;
+    </script>
+</body>
+</html>
